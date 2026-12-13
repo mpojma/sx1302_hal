@@ -1,4 +1,5 @@
 */*.a
+*/global_conf.json
 */obj/
 *.swp
 bin/
