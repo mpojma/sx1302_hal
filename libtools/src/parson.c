@@ -130,8 +130,8 @@ static char * parson_strndup(const char *string, size_t n) {
     char *output_string = (char*)parson_malloc(n + 1);
     if (!output_string)
         return NULL;
+    memcpy(output_string, string, n);
     output_string[n] = '\0';
-    strncpy(output_string, string, n);
     return output_string;
 }
 

@@ -1291,7 +1291,8 @@ int sx1302_agc_start(uint8_t version, lgw_radio_type_t radio_type, uint8_t ana_g
 
     /* Wait for AGC fw to be started, and VERSION available in mailbox */
     sx1302_agc_wait_status(0x01); /* fw has started, VERSION is ready in mailbox */
-
+    
+    val = ~version; /* Inicialice with the opposite value */
     sx1302_agc_mailbox_read(0, &val);
     if (val != version) {
         printf("ERROR: wrong AGC fw version (%d)\n", val);
@@ -1815,6 +1816,7 @@ int sx1302_arb_start(uint8_t version, const struct lgw_conf_ftime_s * ftime_cont
     sx1302_arb_wait_status(0x01);
 
     /* Get firmware VERSION */
+    val = ~version; /* Inicialice with the opposite value */
     sx1302_arb_debug_read(0, &val);
     if (val != version) {
         printf("ERROR: wrong ARB fw version (%d)\n", val);
